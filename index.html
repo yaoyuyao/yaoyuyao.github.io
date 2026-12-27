@@ -2199,12 +2199,11 @@
       const paramLang = params.get('lang');
       let stored = null;
       try {
-        stored = window.localStorage.getItem('gy-lang');
+        stored = window.localStorage.getItem('gy-lang-v2');
       } catch (error) {
         /* storage may be blocked */
       }
-      const browserLang = (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
-      let current = supported.includes(paramLang) ? paramLang : (supported.includes(stored) ? stored : browserLang);
+      let current = supported.includes(paramLang) ? paramLang : (supported.includes(stored) ? stored : 'en');
 
       function applyLanguage(lang, updateUrl) {
         const next = supported.includes(lang) ? lang : 'en';
@@ -2223,7 +2222,7 @@
         document.querySelectorAll('.lang-en').forEach((element) => { element.lang = 'en'; });
         document.querySelectorAll('.lang-zh').forEach((element) => { element.lang = 'zh-CN'; });
         try {
-          window.localStorage.setItem('gy-lang', next);
+          window.localStorage.setItem('gy-lang-v2', next);
         } catch (error) {
           /* storage may be blocked */
         }

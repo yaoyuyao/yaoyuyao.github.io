@@ -20,7 +20,7 @@ python3 -m http.server 8000
 
 语言支持：
 
-- 默认跟随浏览器语言；中文浏览器自动显示中文，其他默认英文。
+- 默认显示英文。
 - 右上角 `中文 / EN` 按钮可随时切换，并记住选择。
 - 也可以用 URL 参数直达：`index.html?lang=zh`、`index.html?lang=en`。
 
