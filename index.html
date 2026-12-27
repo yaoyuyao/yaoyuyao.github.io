@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guocai Yao (姚国才) · Embodied AI &amp; Robotics</title>
+  <meta name="description" content="Guocai Yao is a Researcher at the Beijing Academy of Artificial Intelligence (BAAI) and Head of Embodied AI Infrastructure and Data, working on embodied data, robot learning, tactile perception, and intelligent robotic systems.">
+  <meta name="keywords" content="Guocai Yao, 姚国才, embodied AI, robotics, BAAI, RoboCOIN, HumanCOIN, RoboXstudio, robot learning, tactile learning, embodied data, evaluation">
+  <meta name="author" content="Guocai Yao">
+  <meta name="theme-color" content="#07141d">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Guocai Yao — Embodied AI &amp; Robotics">
+  <meta property="og:description" content="Researcher at BAAI and Head of Embodied AI Infrastructure and Data. Building open datasets, models, and systems for embodied intelligence.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Guocai Yao",
+    "alternateName": "姚国才",
+    "jobTitle": "Researcher and Head of Embodied AI Infrastructure and Data",
+    "worksFor": [
+      { "@type": "Organization", "name": "Beijing Academy of Artificial Intelligence (BAAI)" },
+      { "@type": "Organization", "name": "Peking University" }
+    ],
+    "affiliation": [
+      { "@type": "Organization", "name": "Beijing Academy of Artificial Intelligence (BAAI)" },
+      { "@type": "Organization", "name": "National Key Laboratory of Multimedia Information Processing, Peking University" }
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Beihang University" },
+      { "@type": "CollegeOrUniversity", "name": "Tsinghua University" }
+    ],
+    "email": "gcyao1@baai.ac.cn",
+    "image": "assets/portrait.jpg",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=FLkv_vIAAAAJ",
+      "https://orcid.org/0000-0002-0673-0229"
+    ],
+    "knowsAbout": ["Embodied AI", "Robotics", "Robot Learning", "Tactile Representation", "Embodied Data", "Medical Robotics", "Evaluation"]
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #0c1a21;
+      --ink-soft: #23343d;
+      --muted: #5c6c74;
+      --line: rgba(12, 26, 33, 0.11);
+      --line-strong: rgba(12, 26, 33, 0.17);
+      --paper: #f6f4ee;
+      --paper-2: #fbfaf6;
+      --white: #ffffff;
+      --teal: #0e726a;
+      --teal-2: #16b8a6;
+      --teal-3: #5eead4;
+      --teal-soft: #e7f4f1;
+      --amber: #ad5a12;
+      --amber-soft: #fbf0df;
+      --gold: #c18b2d;
+      --navy: #07141d;
+      --navy-2: #0b232c;
+      --muted-light: #a9c0be;
+      --maxw: 1180px;
+      --radius-lg: 30px;
+      --radius-md: 20px;
+      --radius-sm: 12px;
+      --shadow-card: 0 26px 70px -42px rgba(8, 30, 38, 0.42);
+      --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", "Songti SC", "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    ::selection { background: #b8efe6; color: #06161d; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    button { font: inherit; }
+    section { scroll-margin-top: 92px; }
+
+    html[data-lang="en"] .lang-zh { display: none !important; }
+    html[data-lang="zh"] .lang-en { display: none !important; }
+    html[data-lang="en"] .to-en { display: none !important; }
+    html[data-lang="zh"] .to-zh { display: none !important; }
+
+    .container {
+      width: min(calc(100% - 48px), var(--maxw));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 20px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #f4fbf8;
+      color: #06161e;
+      font-weight: 600;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    :where(a, button):focus-visible {
+      outline: 2px solid var(--teal-3);
+      outline-offset: 3px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 20, 27, 0.86);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(7, 20, 27, 0.96);
+      box-shadow: 0 18px 44px -30px rgba(0, 0, 0, 0.9);
+    }
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #f5fbf9;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: linear-gradient(140deg, rgba(94, 234, 212, 0.2), rgba(15, 118, 110, 0.58));
+      border: 1px solid rgba(94, 234, 212, 0.34);
+      color: #c7fff5;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .brand-mark svg { width: 27px; height: 27px; }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #f6fcfa;
+    }
+    .brand-sub {
+      font-size: 0.6rem;
+      line-height: 1.3;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #87aba8;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(15px, 2vw, 25px);
+      margin-left: auto;
+    }
+    .site-nav a {
+      position: relative;
+      padding: 8px 0;
+      color: #c5d9d6;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--teal-3);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .site-nav a:hover { color: #fff; }
+    .site-nav a:hover::after { transform: scaleX(1); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle,
+    .nav-toggle {
+      appearance: none;
+      background: transparent;
+      color: #e2f2ef;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+    .lang-toggle {
+      min-width: 52px;
+      padding: 0.47rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .lang-toggle:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 12px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: #e2f2ef;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .site-header.nav-open .nav-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .site-header.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    .site-header.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 64px 0 0;
+      color: #f5fbf9;
+      background:
+        radial-gradient(900px 540px at 82% 8%, rgba(20, 184, 166, 0.21), transparent 62%),
+        radial-gradient(760px 540px at 0% 92%, rgba(217, 119, 6, 0.11), transparent 58%),
+        linear-gradient(145deg, #05121a 0%, #0a1f28 48%, #092523 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 70px 70px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.25) 55%, transparent 92%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.25) 55%, transparent 92%);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.86fr);
+      gap: clamp(42px, 7vw, 96px);
+      align-items: center;
+      padding: 32px 0 62px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: #8ed6ca;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      flex: 0 0 auto;
+      background: var(--teal-3);
+      opacity: 0.85;
+    }
+    .hero-name {
+      margin: 0;
+      color: #f6fcfa;
+      font-family: var(--font-serif);
+      font-size: clamp(3.6rem, 7.3vw, 6.5rem);
+      font-weight: 600;
+      line-height: 0.93;
+      letter-spacing: -0.05em;
+    }
+    .hero-alias {
+      margin: 15px 0 0;
+      color: #b5cfcc;
+      font-size: 1.03rem;
+      letter-spacing: 0.12em;
+    }
+    .hero-role {
+      margin: 24px 0 0;
+      max-width: 49ch;
+      color: #d7eae6;
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+    .hero-lede {
+      margin: 17px 0 0;
+      max-width: 55ch;
+      color: #9db6b4;
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0.74rem 1.12rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn .arrow { font-size: 0.82em; opacity: 0.82; }
+    .btn-primary {
+      background: #f4fbf8;
+      color: #06161e;
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.55);
+    }
+    .btn-primary:hover { background: #fff; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.035);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #e2f2ef;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .venue-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 36px;
+    }
+    .venue-label {
+      margin-right: 4px;
+      color: #87a3a3;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .venue-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0.28rem 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.025);
+      color: #c7dbd8;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .hero-visual {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 410px);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: -15% -24% -18% -24%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(closest-side, rgba(45, 212, 191, 0.28), transparent 72%);
+      filter: blur(10px);
+    }
+    .portrait-card {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 30px;
+      background: #0b1f27;
+      box-shadow: 0 46px 90px -38px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.025);
+    }
+    .portrait-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 24%;
+    }
+    .portrait-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(4, 16, 22, 0.92) 0%, rgba(4, 16, 22, 0.1) 36%, rgba(4, 16, 22, 0) 54%);
+    }
+    .portrait-caption {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 19px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #e8f6f3;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .portrait-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--teal-3);
+      box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.15);
+    }
+    .stats-band {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .stat { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+    .stat:first-child { padding-left: 0; border-left: 0; }
+    .stat-value {
+      display: block;
+      color: #f4fbf9;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .stat-value .plus {
+      margin-left: 2px;
+      color: var(--teal-3);
+      font-size: 0.55em;
+      vertical-align: super;
+    }
+    .stat-label {
+      display: block;
+      margin-top: 10px;
+      color: #c9dcda;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+    }
+    .stat-note {
+      display: block;
+      margin-top: 4px;
+      color: #849b9b;
+      font-size: 0.67rem;
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .section { position: relative; padding: 100px 0; }
+    .about-section { background: var(--paper); }
+    .research-section { background: var(--paper-2); }
+    .publications-section { background: var(--white); }
+    .news-section { background: var(--white); }
+    .service-section { background: var(--paper); }
+    .section-head {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      column-gap: 28px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 0.45rem;
+      color: var(--teal);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .section-kicker::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      flex: 0 0 auto;
+      background: var(--line);
+    }
+    .section-head h2 {
+      margin: 0 0 13px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    .section-lede {
+      max-width: 69ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+    .dark-section { color: #ecf7f5; }
+    .dark-section .section-head h2 { color: #f4fbf9; }
+    .dark-section .section-lede { color: #a7bfbd; }
+    .dark-section .section-kicker { color: #67e8d5; }
+    .dark-section .section-kicker::after { background: rgba(255, 255, 255, 0.16); }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(275px, 0.78fr);
+      gap: clamp(34px, 5.5vw, 78px);
+      align-items: start;
+    }
+    .about-copy p {
+      margin: 0 0 1.15em;
+      color: #374952;
+      font-size: 1rem;
+      line-height: 1.86;
+    }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy p:first-child {
+      color: var(--ink);
+      font-size: 1.08rem;
+      font-weight: 500;
+      line-height: 1.8;
+    }
+    .facts-card {
+      padding: 28px 26px 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow-card);
+    }
+    .facts-card h3 {
+      margin: 0 0 16px;
+      color: var(--teal);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .fact {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .fact:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+    .fact:last-child { padding-bottom: 2px; }
+    .fact-label {
+      display: block;
+      margin-bottom: 4px;
+      color: #8b979d;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .fact-value {
+      display: block;
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .fact-value a {
+      color: var(--teal);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(14, 114, 106, 0.25);
+    }
+    .fact-value a:hover { border-bottom-color: var(--teal); }
+
+    /* Research */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .research-card {
+      --card-accent: var(--teal);
+      --card-soft: var(--teal-soft);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+      padding: 30px 28px 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .research-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--card-accent);
+      opacity: 0.86;
+    }
+    .research-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14, 114, 106, 0.23);
+      box-shadow: var(--shadow-card);
+    }
+    .card-index {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      color: rgba(12, 26, 33, 0.1);
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 22px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      color: var(--card-accent);
+    }
+    .card-icon svg { width: 25px; height: 25px; }
+    .research-card h3 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .research-card p {
+      margin: 0 0 22px;
+      color: #4b5c65;
+      font-size: 0.93rem;
+      line-height: 1.78;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: auto 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid rgba(14, 114, 106, 0.11);
+      border-radius: 999px;
+      background: #eff8f6;
+      color: #295f58;
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* Publications */
+    .pub-group + .pub-group { margin-top: 56px; }
+    .pub-group-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .pub-group-title::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--line);
+    }
+    .pub-list { display: flex; flex-direction: column; }
+    .pub-item {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .pub-item:first-child { border-top: 1px solid var(--line); }
+    .pub-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .pub-year {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .venue-badge {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 0.3rem 0.52rem;
+      border: 1px solid rgba(14, 114, 106, 0.12);
+      border-radius: 6px;
+      background: #eaf5f2;
+      color: #0d6059;
+      font-size: 0.63rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: normal;
+    }
+    .pub-title {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.13rem;
+      font-weight: 600;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+    }
+    .pub-title a {
+      color: inherit;
+      text-decoration: none;
+      background-image: linear-gradient(var(--teal), var(--teal));
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0 1px;
+      transition: background-size 0.3s ease;
+    }
+    .pub-title a:hover { background-size: 100% 1px; }
+    .pub-authors {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 0.81rem;
+      line-height: 1.7;
+    }
+    .pub-authors strong { color: var(--ink); font-weight: 650; }
+    .pub-badges { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+    .role-badge,
+    .award-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0.23rem 0.53rem;
+      border: 1px solid;
+      border-radius: 999px;
+      font-size: 0.63rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .role-badge {
+      border-color: rgba(12, 26, 33, 0.12);
+      background: #f8f9f7;
+      color: #59666d;
+    }
+    .award-badge {
+      border-color: rgba(173, 90, 18, 0.16);
+      background: #fdf6e8;
+      color: #82510c;
+    }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 1px; }
+    .pub-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--teal);
+      font-size: 0.77rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pub-links a::after { content: "↗"; font-size: 0.8em; opacity: 0.82; }
+    .pub-links a:hover { color: #084f4a; }
+    .pub-more { display: flex; justify-content: center; margin-top: 46px; }
+
+    /* Datasets */
+    .datasets-section {
+      color: #ecf7f5;
+      background:
+        radial-gradient(760px 420px at 88% 2%, rgba(20, 184, 166, 0.15), transparent 64%),
+        radial-gradient(700px 500px at 0% 100%, rgba(217, 119, 6, 0.08), transparent 60%),
+        linear-gradient(158deg, #07141d 0%, #0a222b 55%, #082128 100%);
+    }
+    .dataset-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(25px, 3.5vw, 38px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.055);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .dataset-card > * { position: relative; z-index: 1; }
+    .dataset-card::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: -110px;
+      right: -78px;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.025), 0 0 0 40px rgba(255, 255, 255, 0.018);
+      pointer-events: none;
+    }
+    .dataset-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(300px, 0.97fr);
+      gap: clamp(30px, 5vw, 68px);
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .dataset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .dataset-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: #64e2d0;
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .dataset-eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      flex: 0 0 auto;
+      background: currentColor;
+      opacity: 0.7;
+    }
+    .dataset-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 0 0 13px;
+      color: #f6fcfa;
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+    .dataset-card:not(.dataset-feature) .dataset-title { font-size: clamp(1.8rem, 3vw, 2.55rem); }
+    .dataset-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 0.74em;
+      height: 0.74em;
+      flex: 0 0 auto;
+      color: #62e7d5;
+    }
+    .dataset-icon svg { width: 100%; height: 100%; }
+    .dataset-desc {
+      max-width: 57ch;
+      margin: 0 0 17px;
+      color: #bcd3d1;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .dataset-role {
+      margin: 0 0 18px;
+      color: #8cb4b0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+    .dataset-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+    }
+    .dataset-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0.27rem 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #cbe5e1;
+      font-size: 0.66rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+    .dataset-badge--gold {
+      border-color: rgba(245, 194, 95, 0.3);
+      background: rgba(245, 194, 95, 0.08);
+      color: #f2d393;
+    }
+    .dataset-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .dataset-stat {
+      padding: 16px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.038);
+    }
+    .dataset-stat strong {
+      display: block;
+      color: #f4fbf9;
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .dataset-stat span {
+      display: block;
+      margin-top: 8px;
+      color: #9fb8b6;
+      font-size: 0.69rem;
+      line-height: 1.4;
+    }
+    .dataset-note {
+      margin: 12px 0 0;
+      color: #7f9c9b;
+      font-size: 0.64rem;
+      line-height: 1.5;
+    }
+    .dataset-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+    .dataset-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 31px;
+      padding: 0.35rem 0.68rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      color: #d6efea;
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .dataset-link::after { content: "↗"; font-size: 0.8em; opacity: 0.8; }
+    .dataset-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    .feature-tag {
+      padding: 0.28rem 0.56rem;
+      border: 1px solid rgba(94, 234, 212, 0.17);
+      border-radius: 999px;
+      background: rgba(94, 234, 212, 0.075);
+      color: #b8f3e9;
+      font-size: 0.65rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .dataset-award {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0 0 8px;
+      color: #ecd59e;
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+    .dataset-award::before {
+      content: "★";
+      flex: 0 0 auto;
+      color: #f1c66e;
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    /* News */
+    .news-list { margin: 0; padding: 0; list-style: none; }
+    .news-item {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      column-gap: 24px;
+      padding: 0 0 28px 28px;
+      position: relative;
+    }
+    .news-item:last-child { padding-bottom: 0; }
+    .news-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }
+    .news-item:last-child::before { bottom: auto; height: 20px; }
+    .news-item::after {
+      content: "";
+      position: absolute;
+      left: -4.5px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 1px var(--teal);
+    }
+    .news-date {
+      padding-top: 2px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .news-text {
+      margin: 0;
+      color: #3f5159;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+    .news-text a {
+      color: var(--teal);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(14, 114, 106, 0.25);
+    }
+    .news-text a:hover { border-bottom-color: var(--teal); }
+
+    /* Service */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      padding: 31px 30px 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 14px 50px -40px rgba(8, 30, 38, 0.35);
+    }
+    .service-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 22px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .service-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .service-icon svg { width: 18px; height: 18px; }
+    .service-card--honors .service-icon {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .service-list li {
+      position: relative;
+      padding-left: 20px;
+      color: #3e5058;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .service-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .service-card--honors .service-list li::before { background: var(--gold); }
+    .service-list .sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.5;
+    }
+
+    /* Contact */
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      padding: 94px 0 88px;
+      color: #edf8f6;
+      background:
+        radial-gradient(800px 420px at 82% 10%, rgba(20, 184, 166, 0.16), transparent 62%),
+        linear-gradient(145deg, #06131c 0%, #0a222b 58%, #08201f 100%);
+    }
+    .contact-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent 80%);
+      mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent 80%);
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.65fr);
+      gap: clamp(36px, 6vw, 90px);
+      align-items: end;
+    }
+    .contact-section .section-kicker { color: #67e8d5; margin-bottom: 20px; }
+    .contact-section .section-kicker::after { background: rgba(255, 255, 255, 0.16); }
+    .contact-section h2 {
+      margin: 0 0 17px;
+      color: #f4fbf9;
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.4vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+    .contact-copy {
+      max-width: 58ch;
+      margin: 0;
+      color: #a5bebc;
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .contact-card {
+      padding: 27px 27px 25px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.045);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .contact-card p { margin: 0 0 13px; color: #a9c5c2; font-size: 0.78rem; line-height: 1.65; }
+    .contact-card p:last-child { margin-bottom: 0; }
+    .contact-card .contact-email {
+      display: block;
+      margin-bottom: 14px;
+      color: #eaf9f5;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1.3;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .contact-card .contact-email:hover { color: #7df1df; }
+    .contact-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #c6dedb;
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+    .contact-location::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5eead4;
+      box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 26px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #051019;
+      color: #8fa7a6;
+      font-size: 0.75rem;
+      line-height: 1.6;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 4px; }
+    .footer-name {
+      color: #dcefeb;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+    .footer-links a {
+      color: #a9c0be;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: #f2fbf9; }
+    .footer-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #c6dcd9;
+      text-decoration: none;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .site-nav { gap: 16px; }
+      .site-nav a { font-size: 0.8rem; }
+    }
+    @media (max-width: 980px) {
+      .header-inner { min-height: 66px; gap: 16px; }
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - 66px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 8px 24px 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: #07141d;
+        box-shadow: 0 28px 56px -24px rgba(0, 0, 0, 0.8);
+      }
+      .site-nav a {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        font-size: 0.94rem;
+      }
+      .site-nav a:last-child { border-bottom: 0; }
+      .site-nav a::after { display: none; }
+      .site-header.nav-open .site-nav { display: flex; }
+      .nav-toggle { display: inline-flex; }
+      .hero-grid { grid-template-columns: 1fr; gap: 46px; padding-top: 22px; }
+      .hero-visual { justify-self: start; width: min(100%, 430px); }
+      .hero-role { max-width: 55ch; }
+      .about-grid { grid-template-columns: 1fr; }
+      .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .research-card:last-child { grid-column: 1 / -1; }
+      .dataset-feature { grid-template-columns: 1fr; gap: 30px; }
+      .contact-inner { grid-template-columns: 1fr; align-items: start; }
+      .stats-band { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+      .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+    }
+    @media (max-width: 760px) {
+      .container { width: calc(100% - 32px); }
+      .section { padding: 76px 0; }
+      .section-head { grid-template-columns: 1fr; row-gap: 10px; margin-bottom: 36px; }
+      .section-kicker { gap: 10px; padding-top: 0; }
+      .section-kicker::after { width: 28px; }
+      .hero { padding-top: 44px; }
+      .hero-name { font-size: clamp(3.2rem, 15vw, 4.9rem); }
+      .hero-role { font-size: 0.98rem; }
+      .hero-lede { font-size: 0.93rem; }
+      .stats-band { padding-top: 22px; padding-bottom: 28px; }
+      .pub-item { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
+      .pub-meta { flex-direction: row; align-items: center; gap: 10px; }
+      .pub-title { font-size: 1.04rem; }
+      .datasets-section .section-head { margin-bottom: 36px; }
+      .dataset-grid { grid-template-columns: 1fr; }
+      .news-item { grid-template-columns: 1fr; row-gap: 5px; padding-left: 22px; }
+      .news-date { font-size: 0.84rem; }
+      .service-grid { grid-template-columns: 1fr; }
+      .contact-section { padding: 76px 0 72px; }
+      .contact-section .section-kicker { display: flex; }
+      .site-nav { padding-left: 16px; padding-right: 16px; }
+      .footer-inner { align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .brand-sub { display: none; }
+      .brand-name { font-size: 1.06rem; }
+      .header-actions { gap: 8px; }
+      .hero-grid { padding-bottom: 46px; }
+      .hero-visual { width: 100%; max-width: 360px; }
+      .research-grid { grid-template-columns: 1fr; }
+      .research-card:last-child { grid-column: auto; }
+      .research-card { padding: 26px 24px 24px; }
+      .service-card { padding: 26px 23px 24px; }
+      .stats-band { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+      .stat-value { font-size: 2rem; }
+      .stat-label { font-size: 0.74rem; }
+      .stat-note { font-size: 0.63rem; }
+      .venue-label { flex-basis: 100%; margin-bottom: 2px; }
+      .btn { min-height: 42px; padding: 0.68rem 1rem; font-size: 0.8rem; }
+      .news-item { column-gap: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Guocai Yao — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="15.4" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1" opacity=".45"/>
+            <path d="M20 13.4 26.6 20 20 26.6 13.4 20 20 13.4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="1.7" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><span class="lang-en">Guocai Yao</span><span class="lang-zh">姚国才</span></span>
+          <span class="brand-sub"><span class="lang-en">Embodied AI · Robotics</span><span class="lang-zh">具身智能 · 机器人</span></span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#about"><span class="lang-en">About</span><span class="lang-zh">简介</span></a>
+        <a href="#research"><span class="lang-en">Research</span><span class="lang-zh">研究方向</span></a>
+        <a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="#datasets"><span class="lang-en">Datasets</span><span class="lang-zh">数据集</span></a>
+        <a href="#news"><span class="lang-en">News</span><span class="lang-zh">动态</span></a>
+        <a href="#service"><span class="lang-en">Honors &amp; Service</span><span class="lang-zh">荣誉与服务</span></a>
+        <a href="#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span class="to-zh" lang="zh-CN">中文</span>
+          <span class="to-en" lang="en">EN</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="lang-en">Embodied AI · Robotics · Data Infrastructure</span><span class="lang-zh">具身智能 · 机器人 · 数据基础设施</span></p>
+          <h1 class="hero-name" id="hero-title"><span class="lang-en">Guocai Yao</span><span class="lang-zh">姚国才</span></h1>
+          <p class="hero-alias"><span class="lang-en">姚国才</span><span class="lang-zh">Guocai Yao</span></p>
+          <p class="hero-role"><span class="lang-en">Researcher &amp; Head of Embodied AI Infrastructure and Data, Beijing Academy of Artificial Intelligence</span><span class="lang-zh">北京智源人工智能研究院研究员、具身基建与数据负责人</span></p>
+          <p class="hero-lede"><span class="lang-en">Building the data and model foundations for general-purpose embodied intelligence — from bio-inspired and medical robots to large-scale open datasets, tactile learning, and evaluation.</span><span class="lang-zh">面向通用具身智能，构建数据与模型基础设施——从仿生与医疗机器人，到大规模开源数据集、触觉学习与评测。</span></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://scholar.google.com/citations?user=FLkv_vIAAAAJ" target="_blank" rel="noopener noreferrer"><span class="lang-en">Google Scholar</span><span class="lang-zh">谷歌学术</span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="mailto:gcyao1@baai.ac.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a>
+            <a class="btn btn-ghost" href="https://orcid.org/0000-0002-0673-0229" target="_blank" rel="noopener noreferrer"><span>ORCID</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="venue-strip" aria-label="Selected venues">
+            <span class="venue-label"><span class="lang-en">Selected venues</span><span class="lang-zh">代表性顶会</span></span>
+            <span class="venue-chip">ICLR</span>
+            <span class="venue-chip">ICML</span>
+            <span class="venue-chip">NeurIPS</span>
+            <span class="venue-chip">CVPR</span>
+            <span class="venue-chip">ECCV</span>
+            <span class="venue-chip">ICRA</span>
+            <span class="venue-chip">CoRL</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="portrait-card">
+            <img src="assets/portrait.jpg" width="800" height="1000" alt="Guocai Yao / 姚国才" fetchpriority="high" decoding="async">
+            <figcaption class="portrait-caption">
+              <span class="portrait-dot" aria-hidden="true"></span>
+              <span><span class="lang-en">BAAI · Embodied AI</span><span class="lang-zh">智源研究院 · 具身智能</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats-band" aria-label="Research metrics">
+          <div class="stat">
+            <span class="stat-value">50<span class="plus">+</span></span>
+            <span class="stat-label"><span class="lang-en">Papers</span><span class="lang-zh">论文</span></span>
+            <span class="stat-note"><span class="lang-en">published or submitted</span><span class="lang-zh">含投稿</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">20<span class="plus">+</span></span>
+            <span class="stat-label"><span class="lang-en">Patents</span><span class="lang-zh">专利</span></span>
+            <span class="stat-note"><span class="lang-en">granted or pending</span><span class="lang-zh">申请或授权</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">100M<span class="plus">+</span></span>
+            <span class="stat-label"><span class="lang-en">RoboCOIN downloads</span><span class="lang-zh">RoboCOIN 下载</span></span>
+            <span class="stat-note"><span class="lang-en">as of Dec 2026</span><span class="lang-zh">截至 2026 年 12 月</span></span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">140<span class="plus">+</span></span>
+            <span class="stat-label"><span class="lang-en">RoboCOIN citing papers</span><span class="lang-zh">RoboCOIN 施引论文</span></span>
+            <span class="stat-note"><span class="lang-en">as of Dec 2026</span><span class="lang-zh">截至 2026 年 12 月</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" aria-hidden="true">01</span>
+          <div>
+            <h2 id="about-title"><span class="lang-en">About</span><span class="lang-zh">简介</span></h2>
+            <p class="section-lede"><span class="lang-en">A researcher at the intersection of robotics, embodied learning, and open data infrastructure.</span><span class="lang-zh">专注于机器人、具身学习与开放数据基础设施交叉方向的研究者。</span></p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <div class="lang-en">
+              <p>Guocai Yao is a Researcher at the Beijing Academy of Artificial Intelligence (BAAI) and leads Embodied AI Infrastructure and Data. Guocai is also an Associate Researcher at the National Key Laboratory of Multimedia Information Processing, Peking University, and an external co-supervisor for the joint PhD program at the Gaoling School of Artificial Intelligence, Renmin University of China.</p>
+              <p>Guocai holds a PhD from the Robotics Institute at Beihang University and was a postdoctoral fellow in the Department of Computer Science and Technology at Tsinghua University. Research spans intelligent robotic systems and embodied data and models. Work in intelligent robotic systems covers bio-inspired cross-medium robots, throat-swab sampling robots, percutaneous needle intervention robots, and autonomous ultrasound robots, with publications in Progress in Aerospace Sciences and Nature Communications.</p>
+              <p>In embodied data and models, Guocai leads the open-source datasets RoboCOIN and HumanCOIN and the RoboXstudio BAAI Embodied Data Innovation Platform. RoboCOIN has surpassed 100 million downloads and has been cited by more than 100 papers. Contributions also span tactile representation (AnyTouch 2), dexterous manipulation (DECO), reward modeling (Robo-Dopamine), evaluation (ATOM-Bench, LIBERO-Safety, and Ember-Bench), and foundation models (RoboBrain and Innata), with papers published at ICLR, ICML, NeurIPS, CVPR, ECCV, ICRA, and CoRL.</p>
+              <p>Guocai has published or submitted more than 50 papers and is a named inventor on more than 20 granted or pending patents. Guocai serves on the Embodied Intelligence Committee of the Chinese Association of Automation and as a core member of the MIIT Embodied Intelligence Industry Standards Committee. Honors include Best Paper Nominations at ICRA and ROBIO and a Global Gold Award at the International Exhibition of Inventions of Geneva.</p>
+            </div>
+            <div class="lang-zh">
+              <p>姚国才是北京智源人工智能研究院研究员、具身基建与数据负责人，同时担任北京大学多媒体信息处理全国重点实验室副研究员、中国人民大学高瓴人工智能学院联培博士生校外合作导师。</p>
+              <p>他获北京航空航天大学机器人研究所博士学位，并在清华大学计算机系从事博士后研究。研究方向覆盖智能机器人系统与具身数据、模型。智能机器人系统方面，研究仿生跨介质机器人、咽拭子采样机器人、经皮穿刺手术机器人及自主超声机器人，成果发表于 Progress in Aerospace Sciences、Nature Communications。</p>
+              <p>在具身数据与模型方面，他主导 RoboCOIN、HumanCOIN 开源具身数据集与 RoboXstudio 智源具身数据创新基座。RoboCOIN 下载量已超过 1 亿次，被百余篇论文引用；相关研究还涉及触觉表征（AnyTouch 2）、灵巧操作（DECO）、奖励建模（Robo-Dopamine）、评测（ATOM-Bench、LIBERO-Safety、Ember-Bench）与基础模型（RoboBrain、Innata），成果发表于 ICLR、ICML、NeurIPS、CVPR、ECCV、ICRA、CoRL 等国际顶会。</p>
+              <p>他累计发表/投稿论文 50 余篇，申请及授权专利 20 余项。兼任中国自动化学会具身智能专委会委员、工信部具身智能行标委核心成员。曾获 ICRA、ROBIO 最佳论文提名奖及日内瓦国际发明展全球金奖。</p>
+            </div>
+          </div>
+
+          <aside class="facts-card" aria-label="At a glance">
+            <h3><span class="lang-en">At a glance</span><span class="lang-zh">概览</span></h3>
+            <ul class="facts">
+              <li class="fact">
+                <span class="fact-label"><span class="lang-en">Based in</span><span class="lang-zh">所在地</span></span>
+                <span class="fact-value"><span class="lang-en">Beijing, China</span><span class="lang-zh">中国 · 北京</span></span>
+              </li>
+              <li class="fact">
+                <span class="fact-label"><span class="lang-en">PhD</span><span class="lang-zh">博士</span></span>
+                <span class="fact-value"><span class="lang-en">Robotics Institute, Beihang University</span><span class="lang-zh">北京航空航天大学机器人研究所</span></span>
+              </li>
+              <li class="fact">
+                <span class="fact-label"><span class="lang-en">Postdoc</span><span class="lang-zh">博士后</span></span>
+                <span class="fact-value"><span class="lang-en">Department of Computer Science and Technology, Tsinghua University</span><span class="lang-zh">清华大学计算机系</span></span>
+              </li>
+              <li class="fact">
+                <span class="fact-label"><span class="lang-en">Focus</span><span class="lang-zh">研究方向</span></span>
+                <span class="fact-value"><span class="lang-en">Embodied AI · Robotics · Data Infrastructure</span><span class="lang-zh">具身智能 · 机器人 · 数据基础设施</span></span>
+              </li>
+              <li class="fact">
+                <span class="fact-label"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></span>
+                <span class="fact-value"><a href="mailto:gcyao1@baai.ac.cn">gcyao1@baai.ac.cn</a></span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section research-section" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" aria-hidden="true">02</span>
+          <div>
+            <h2 id="research-title"><span class="lang-en">Research</span><span class="lang-zh">研究方向</span></h2>
+            <p class="section-lede"><span class="lang-en">Two directions, one goal: turning robot experience into reusable data, models, and systems.</span><span class="lang-zh">两个方向，一个目标：把机器人经验转化为可复用的数据、模型与系统。</span></p>
+          </div>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card" style="--card-accent:#0e726a; --card-soft:#e7f4f1;">
+            <span class="card-index" aria-hidden="true">01</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="8" width="16" height="11" rx="3"/>
+                <path d="M12 8V5"/><circle cx="12" cy="4" r="1"/>
+                <path d="M8 13h.01M16 13h.01M9 16.5c1.8 1 4.2 1 6 0"/>
+                <path d="M2.5 12v3M21.5 12v3"/>
+              </svg>
+            </div>
+            <h3><span class="lang-en">Intelligent Robotic Systems</span><span class="lang-zh">智能机器人系统</span></h3>
+            <p><span class="lang-en">Bio-inspired cross-medium robots, throat-swab sampling robots, percutaneous needle intervention robots, and autonomous ultrasound robots — from mechanism and control to clinical translation.</span><span class="lang-zh">研究仿生跨介质机器人、咽拭子采样机器人、经皮穿刺手术机器人及自主超声机器人，贯通机构、控制与临床转化。</span></p>
+            <ul class="tag-list" aria-label="Keywords">
+              <li class="tag"><span class="lang-en">Bio-inspired</span><span class="lang-zh">仿生</span></li>
+              <li class="tag"><span class="lang-en">Medical Robotics</span><span class="lang-zh">医疗机器人</span></li>
+              <li class="tag"><span class="lang-en">Autonomy</span><span class="lang-zh">自主系统</span></li>
+            </ul>
+          </article>
+
+          <article class="research-card" style="--card-accent:#ad5a12; --card-soft:#fbf0df;">
+            <span class="card-index" aria-hidden="true">02</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="7" ry="3"/>
+                <path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/>
+                <path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>
+              </svg>
+            </div>
+            <h3><span class="lang-en">Embodied Data Infrastructure</span><span class="lang-zh">具身数据基础设施</span></h3>
+            <p><span class="lang-en">Large-scale multi-embodiment datasets, teleoperation data pipelines, and a one-stop toolchain covering collection, annotation, quality validation, training, and deployment. Leads RoboCOIN, HumanCOIN, and RoboXstudio.</span><span class="lang-zh">构建大规模多本体数据集、遥操作数据管线，以及覆盖采集、标注、质检、训练与部署的一站式工具链。主导 RoboCOIN、HumanCOIN 与 RoboXstudio。</span></p>
+            <ul class="tag-list" aria-label="Keywords">
+              <li class="tag">RoboCOIN</li>
+              <li class="tag">HumanCOIN</li>
+              <li class="tag">RoboXstudio</li>
+            </ul>
+          </article>
+
+          <article class="research-card" style="--card-accent:#275c82; --card-soft:#e8f0f7;">
+            <span class="card-index" aria-hidden="true">03</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="12" cy="12" r="2"/>
+                <path d="M7 12h3M13.5 10.8l3.6-3.6M13.5 13.2l3.6 3.6"/>
+              </svg>
+            </div>
+            <h3><span class="lang-en">Embodied Models &amp; Evaluation</span><span class="lang-zh">具身模型与评测</span></h3>
+            <p><span class="lang-en">Tactile and visuomotor representation learning, dexterous manipulation, reward modeling, foundation models, and systematic evaluation for embodied agents.</span><span class="lang-zh">研究触觉与视运动表征学习、灵巧操作、奖励建模、基础模型，以及面向具身智能体的系统化评测。</span></p>
+            <ul class="tag-list" aria-label="Keywords">
+              <li class="tag"><span class="lang-en">Tactile Learning</span><span class="lang-zh">触觉学习</span></li>
+              <li class="tag">VLA</li>
+              <li class="tag"><span class="lang-en">Evaluation</span><span class="lang-zh">评测</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section publications-section" id="publications" aria-labelledby="publications-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" aria-hidden="true">03</span>
+          <div>
+            <h2 id="publications-title"><span class="lang-en">Selected Publications</span><span class="lang-zh">代表性论文</span></h2>
+            <p class="section-lede"><span class="lang-en">Selected work in embodied data, robot learning, tactile perception, and intelligent robotic systems.</span><span class="lang-zh">具身数据、机器人学习、触觉感知与智能机器人系统方面的代表性工作。</span></p>
+          </div>
+        </div>
+
+        <div class="pub-group">
+          <h3 class="pub-group-title"><span class="lang-en">Embodied AI &amp; Robot Learning</span><span class="lang-zh">具身智能与机器人学习</span></h3>
+          <div class="pub-list">
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">ICLR</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2602.09617" target="_blank" rel="noopener noreferrer">AnyTouch 2: General Optical Tactile Representation Learning for Dynamic Tactile Perception</a></h4>
+                <p class="pub-authors">Ruoxuan Feng, Yuxuan Zhou, Siyu Mei, …, <strong>Guocai Yao</strong>, Di Hu.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Tactile Representation</span>
+                </div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2602.09617" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">ICML</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2602.05513" target="_blank" rel="noopener noreferrer">DECO: Decoupled Multimodal Diffusion Transformer for Bimanual Dexterous Manipulation with a Plugin Tactile Adapter</a></h4>
+                <p class="pub-authors">Xukun Li, Yu Sun, Lei Zhang, …, <strong>Guocai Yao</strong>, et al.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Dexterous Manipulation</span>
+                </div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2602.05513" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">CVPR</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2512.23703" target="_blank" rel="noopener noreferrer">General Process Reward Modeling for Robotic Reinforcement Learning (Robo-Dopamine)</a></h4>
+                <p class="pub-authors">Huajie Tan, Sixiang Chen, Yijie Xu, …, <strong>Guocai Yao</strong>, et al.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Reward Modeling</span>
+                </div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2512.23703" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">ICRA</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2605.18722" target="_blank" rel="noopener noreferrer">Dexora: Open-Source VLA for High-DoF Bimanual Dexterity</a></h4>
+                <p class="pub-authors">Zongzheng Zhang, Jingrui Pang, Zhuo Yang, …, <strong>Guocai Yao</strong>, et al.</p>
+                <div class="pub-badges">
+                  <span class="award-badge">ICRA 2026 Best Paper Finalist</span>
+                  <span class="role-badge">Bimanual VLA</span>
+                </div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2605.18722" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">NeurIPS</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2511.17366" target="_blank" rel="noopener noreferrer">METIS: Multi-Source Egocentric Training for Integrated Dexterous Vision-Language-Action Model</a></h4>
+                <p class="pub-authors">Yankai Fu, Ning Chen, Junkai Zhao, Shaozhe Shan, <strong>Guocai Yao</strong>, Pengwei Wang, Zhongyuan Wang, Shanghang Zhang.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Egocentric VLA</span>
+                </div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2511.17366" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">ECCV</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2510.17801" target="_blank" rel="noopener noreferrer">RoboBench: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models as Embodied Brain</a></h4>
+                <p class="pub-authors">Yulin Luo, Chun-Kai Fan, Menghang Dong, …, <strong>Guocai Yao</strong>, et al.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Embodied Evaluation</span>
+                </div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2510.17801" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">ECCV</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2606.23686" target="_blank" rel="noopener noreferrer">LIBERO-Safety: A Comprehensive Benchmark for Physical and Semantic Safety in Vision-Language-Action Models</a></h4>
+                <p class="pub-authors">Rongxu Cui, Zongzheng Zhang, Jingrui Pang, …, <strong>Guocai Yao</strong>, et al.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Safety Evaluation</span>
+                </div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2606.23686" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="pub-group">
+          <h3 class="pub-group-title"><span class="lang-en">Robotic Systems &amp; Medical Robotics</span><span class="lang-zh">机器人系统与医疗机器人</span></h3>
+          <div class="pub-list">
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2026</span>
+                <span class="venue-badge">Sci. Technol. Rev.</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://castjournals.cast.org.cn/joweb/kjdb/CN/1288421827521262443" target="_blank" rel="noopener noreferrer">A Survey on Embodied Robot Teleoperation</a></h4>
+                <p class="pub-authors">Ziqiang Ni, Shaoxuan Xie, Xuecheng Liu, Xiang Yang, You Liu, <strong>Guocai Yao</strong>.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Corresponding Author</span>
+                  <span class="role-badge">Survey</span>
+                </div>
+                <div class="pub-links"><a href="https://castjournals.cast.org.cn/joweb/kjdb/CN/1288421827521262443" target="_blank" rel="noopener noreferrer">Journal</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2025</span>
+                <span class="venue-badge">Nat. Commun.</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://www.nature.com/articles/s41467-025-62865-w" target="_blank" rel="noopener noreferrer">Towards Expert-Level Autonomous Carotid Ultrasonography with Large-Scale Learning-Based Robotic System</a></h4>
+                <p class="pub-authors">Haojun Jiang, Andrew Zhao, Qian Yang, …, <strong>Guocai Yao</strong>, et al.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Medical Robotics</span>
+                </div>
+                <div class="pub-links"><a href="https://www.nature.com/articles/s41467-025-62865-w" target="_blank" rel="noopener noreferrer">Nature</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2024</span>
+                <span class="venue-badge">ICRA</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://doi.org/10.1109/ICRA57147.2024.10611222" target="_blank" rel="noopener noreferrer">Hybrid Robot for Percutaneous Needle Intervention Procedures: Mechanism Design and Experiment Verification</a></h4>
+                <p class="pub-authors">Hanyi Zhang, <strong>Guocai Yao</strong>, Feifan Zhang, Fanchuan Lin, Fuchun Sun.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Medical Robotics</span>
+                </div>
+                <div class="pub-links"><a href="https://doi.org/10.1109/ICRA57147.2024.10611222" target="_blank" rel="noopener noreferrer">DOI</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2023</span>
+                <span class="venue-badge">Prog. Aerosp. Sci.</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://doi.org/10.1016/j.paerosci.2023.100902" target="_blank" rel="noopener noreferrer">Review of Hybrid Aquatic-Aerial Vehicle (HAAV): Classifications, Current Status, Applications, Challenges and Technology Perspectives</a></h4>
+                <p class="pub-authors"><strong>Guocai Yao</strong>, Yanze Li, Hanyi Zhang, Yaotong Jiang, Tianmiao Wang, Fuchun Sun, Xingbang Yang.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">First Author</span>
+                  <span class="role-badge">Invited Review</span>
+                </div>
+                <div class="pub-links"><a href="https://doi.org/10.1016/j.paerosci.2023.100902" target="_blank" rel="noopener noreferrer">DOI</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2015</span>
+                <span class="venue-badge">Prog. Aerosp. Sci.</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://doi.org/10.1016/j.paerosci.2014.12.005" target="_blank" rel="noopener noreferrer">Survey on the Novel Hybrid Aquatic-Aerial Amphibious Aircraft: Aquatic Unmanned Aerial Vehicle (AquaUAV)</a></h4>
+                <p class="pub-authors">Xingbang Yang, Tianmiao Wang, Jianhong Liang, <strong>Guocai Yao</strong>, Miao Liu.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Bio-inspired</span>
+                  <span class="role-badge">Survey</span>
+                </div>
+                <div class="pub-links"><a href="https://doi.org/10.1016/j.paerosci.2014.12.005" target="_blank" rel="noopener noreferrer">DOI</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2013</span>
+                <span class="venue-badge">J. Bionic Eng.</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://doi.org/10.1016/S1672-6529(13)60224-3" target="_blank" rel="noopener noreferrer">Design and Experiment of a Bionic Gannet for Plunge-Diving</a></h4>
+                <p class="pub-authors">Jianhong Liang, Xingbang Yang, Tianmiao Wang, <strong>Guocai Yao</strong>, Wendi Zhao.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">Bio-inspired</span>
+                </div>
+                <div class="pub-links"><a href="https://doi.org/10.1016/S1672-6529(13)60224-3" target="_blank" rel="noopener noreferrer">DOI</a></div>
+              </div>
+            </article>
+
+            <article class="pub-item">
+              <div class="pub-meta">
+                <span class="pub-year">2013</span>
+                <span class="venue-badge">ROBIO</span>
+              </div>
+              <div class="pub-main">
+                <h4 class="pub-title"><a href="https://doi.org/10.1109/ROBIO.2013.6739433" target="_blank" rel="noopener noreferrer">Development of a Turtle-Like Underwater Vehicle Using Central Pattern Generator</a></h4>
+                <p class="pub-authors"><strong>Guocai Yao</strong>, Jianhong Liang, Tianmiao Wang, Xingbang Yang, Qi Shen, Yucheng Zhang, Hailiang Wu, Weicheng Tian.</p>
+                <div class="pub-badges">
+                  <span class="role-badge">First Author</span>
+                  <span class="role-badge">Bio-inspired</span>
+                </div>
+                <div class="pub-links"><a href="https://doi.org/10.1109/ROBIO.2013.6739433" target="_blank" rel="noopener noreferrer">DOI</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="pub-more">
+          <a class="btn btn-outline" href="https://scholar.google.com/citations?user=FLkv_vIAAAAJ" target="_blank" rel="noopener noreferrer">
+            <span class="lang-en">Full list on Google Scholar</span><span class="lang-zh">完整列表见 Google Scholar</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section datasets-section dark-section" id="datasets" aria-labelledby="datasets-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" aria-hidden="true">04</span>
+          <div>
+            <h2 id="datasets-title"><span class="lang-en">Datasets &amp; Infrastructure</span><span class="lang-zh">数据集与基础设施</span></h2>
+            <p class="section-lede"><span class="lang-en">Open datasets, frameworks, and a one-stop platform that make embodied intelligence reproducible and scalable.</span><span class="lang-zh">以开放数据集、框架与一站式平台，让具身智能研究可复现、可扩展。</span></p>
+          </div>
+        </div>
+
+        <article class="dataset-card dataset-feature">
+          <div class="dataset-copy">
+            <p class="dataset-eyebrow"><span class="lang-en">Flagship dataset</span><span class="lang-zh">旗舰数据集</span></p>
+            <h3 class="dataset-title">
+              <span class="dataset-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="24" cy="24" r="19"/>
+                  <circle cx="24" cy="24" r="13" stroke-width="1.2" opacity=".55"/>
+                  <path d="M24 16.4 31.6 24 24 31.6 16.4 24 24 16.4Z"/>
+                  <circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              RoboCOIN
+            </h3>
+            <p class="dataset-desc"><span class="lang-en">An open-source, large-scale multi-embodiment bimanual manipulation dataset with hierarchical capability annotations and the CoRobot processing framework.</span><span class="lang-zh">开源大规模多本体双臂操作数据集，提供层次化能力标注与 CoRobot 处理框架。</span></p>
+            <p class="dataset-role"><span class="lang-en">Project leader &amp; corresponding author</span><span class="lang-zh">项目负责人、通讯作者</span></p>
+            <div class="dataset-badges">
+              <span class="dataset-badge dataset-badge--gold">EAI-100 2025</span>
+              <span class="dataset-badge"><span class="lang-en">Open Source</span><span class="lang-zh">开源</span></span>
+            </div>
+            <div class="dataset-links">
+              <a class="dataset-link" href="https://arxiv.org/abs/2511.17441" target="_blank" rel="noopener noreferrer"><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
+              <a class="dataset-link" href="https://flagopen.github.io/RoboCOIN/" target="_blank" rel="noopener noreferrer"><span class="lang-en">Project</span><span class="lang-zh">项目主页</span></a>
+              <a class="dataset-link" href="https://github.com/FlagOpen/RoboCOIN" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="dataset-link" href="https://huggingface.co/RoboCOIN" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+              <a class="dataset-link" href="https://modelscope.cn/organization/RoboCOIN" target="_blank" rel="noopener noreferrer">ModelScope</a>
+            </div>
+          </div>
+
+          <div class="dataset-side">
+            <div class="dataset-stats">
+              <div class="dataset-stat"><strong>180K+</strong><span><span class="lang-en">teleoperated demonstrations</span><span class="lang-zh">条遥操作示范</span></span></div>
+              <div class="dataset-stat"><strong>15</strong><span><span class="lang-en">robot platforms</span><span class="lang-zh">种机器人平台</span></span></div>
+              <div class="dataset-stat"><strong>421</strong><span><span class="lang-en">bimanual tasks</span><span class="lang-zh">个双臂任务</span></span></div>
+              <div class="dataset-stat"><strong>16</strong><span><span class="lang-en">scenarios</span><span class="lang-zh">类场景</span></span></div>
+              <div class="dataset-stat"><strong>100M+</strong><span><span class="lang-en">downloads</span><span class="lang-zh">次下载</span></span></div>
+              <div class="dataset-stat"><strong>140+</strong><span><span class="lang-en">citing papers</span><span class="lang-zh">篇施引论文</span></span></div>
+            </div>
+            <p class="dataset-note"><span class="lang-en">Dataset statistics as of December 2026; downloads and citations refer to RoboCOIN.</span><span class="lang-zh">数据统计截至 2026 年 12 月；下载与引用为 RoboCOIN 数据。</span></p>
+          </div>
+        </article>
+
+        <div class="dataset-grid">
+          <article class="dataset-card">
+            <p class="dataset-eyebrow"><span class="lang-en">New · 2026</span><span class="lang-zh">2026 新发布</span></p>
+            <h3 class="dataset-title">
+              <span class="dataset-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="24" cy="24" r="19"/>
+                  <circle cx="24" cy="24" r="13" stroke-width="1.2" opacity=".55"/>
+                  <path d="M24 16.4 31.6 24 24 31.6 16.4 24 24 16.4Z"/>
+                  <circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              HumanCOIN
+            </h3>
+            <p class="dataset-desc"><span class="lang-en">A 12,500-hour egocentric dataset that captures human intent in manipulation — the human side of embodied data, complementary to RoboCOIN.</span><span class="lang-zh">12,500 小时第一视角操作数据集，记录人类操作意图——具身数据中“人”的一面，与 RoboCOIN 互补。</span></p>
+            <p class="dataset-role"><span class="lang-en">Co-corresponding author</span><span class="lang-zh">共同通讯作者</span></p>
+            <div class="dataset-badges">
+              <span class="dataset-badge"><span class="lang-en">Human-centric</span><span class="lang-zh">以人为中心</span></span>
+              <span class="dataset-badge"><span class="lang-en">Open Source</span><span class="lang-zh">开源</span></span>
+            </div>
+            <div class="dataset-stats">
+              <div class="dataset-stat"><strong>12,500 h</strong><span><span class="lang-en">egocentric manipulation data</span><span class="lang-zh">第一视角操作数据</span></span></div>
+              <div class="dataset-stat"><strong>2026.11</strong><span><span class="lang-en">released</span><span class="lang-zh">发布时间</span></span></div>
+            </div>
+            <div class="dataset-links">
+              <a class="dataset-link" href="https://arxiv.org/abs/2611.26434" target="_blank" rel="noopener noreferrer"><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
+              <a class="dataset-link" href="https://flagopen.github.io/HumanCOIN/" target="_blank" rel="noopener noreferrer"><span class="lang-en">Project</span><span class="lang-zh">项目主页</span></a>
+              <a class="dataset-link" href="https://github.com/FlagOpen/HumanCOIN" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="dataset-link" href="https://huggingface.co/HumanCOIN" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+              <a class="dataset-link" href="https://modelscope.cn/organization/HumanCOIN" target="_blank" rel="noopener noreferrer">ModelScope</a>
+            </div>
+          </article>
+
+          <article class="dataset-card">
+            <p class="dataset-eyebrow"><span class="lang-en">Platform</span><span class="lang-zh">平台</span></p>
+            <h3 class="dataset-title">
+              <span class="dataset-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 7 6 16l18 9 18-9-18-9Z"/>
+                  <path d="m6 24 18 9 18-9M6 32l18 9 18-9"/>
+                </svg>
+              </span>
+              RoboXstudio
+            </h3>
+            <p class="dataset-desc"><span class="lang-en">A one-stop open-source platform and toolchain for embodied AI data — covering collection, annotation, quality control, training, evaluation, and deployment.</span><span class="lang-zh">覆盖数据采集、标注、质检、训练、评测与部署的一站式具身智能开源平台与工具链。</span></p>
+            <p class="dataset-role"><span class="lang-en">Led by Guocai Yao</span><span class="lang-zh">由姚国才主导</span></p>
+            <div class="feature-tags">
+              <span class="feature-tag"><span class="lang-en">Collection</span><span class="lang-zh">采集</span></span>
+              <span class="feature-tag"><span class="lang-en">Annotation</span><span class="lang-zh">标注</span></span>
+              <span class="feature-tag"><span class="lang-en">Quality</span><span class="lang-zh">质检</span></span>
+              <span class="feature-tag"><span class="lang-en">Training</span><span class="lang-zh">训练</span></span>
+              <span class="feature-tag"><span class="lang-en">Evaluation</span><span class="lang-zh">评测</span></span>
+              <span class="feature-tag"><span class="lang-en">Deployment</span><span class="lang-zh">部署</span></span>
+            </div>
+            <p class="dataset-award"><span><span class="lang-en">BAAI 2025 Outstanding Achievement Award</span><span class="lang-zh">智源 2025 年度优秀成果奖</span></span></p>
+            <div class="dataset-links">
+              <a class="dataset-link" href="https://hub.baai.ac.cn/view/50673" target="_blank" rel="noopener noreferrer"><span class="lang-en">Overview</span><span class="lang-zh">平台介绍</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news-section" id="news" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" aria-hidden="true">05</span>
+          <div>
+            <h2 id="news-title"><span class="lang-en">News &amp; Updates</span><span class="lang-zh">动态</span></h2>
+            <p class="section-lede"><span class="lang-en">Latest milestones in datasets, publications, and community impact.</span><span class="lang-zh">数据集、论文与社区影响力的最新进展。</span></p>
+          </div>
+        </div>
+
+        <ol class="news-list">
+          <li class="news-item">
+            <time class="news-date" datetime="2026-12"><span class="lang-en">Dec 2026</span><span class="lang-zh">2026 年 12 月</span></time>
+            <p class="news-text"><span class="lang-en">RoboCOIN surpasses 100 million downloads and is cited by more than 140 papers.</span><span class="lang-zh">RoboCOIN 累计下载超过 1 亿次，被 140 余篇论文引用。</span></p>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-11"><span class="lang-en">Nov 2026</span><span class="lang-zh">2026 年 11 月</span></time>
+            <p class="news-text"><span class="lang-en">HumanCOIN released: 12,500 hours of egocentric human manipulation data for studying human intent.</span><span class="lang-zh">HumanCOIN 发布：包含 12,500 小时第一视角人类操作数据，用于研究人类操作意图。</span></p>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026"><span class="lang-en">2026</span><span class="lang-zh">2026 年</span></time>
+            <p class="news-text"><span class="lang-en">Research accepted at ICLR, ICML, NeurIPS, CVPR, ECCV, ICRA, and CoRL.</span><span class="lang-zh">多篇论文被 ICLR、ICML、NeurIPS、CVPR、ECCV、ICRA、CoRL 等国际顶会接收。</span></p>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025-11"><span class="lang-en">Nov 2025</span><span class="lang-zh">2025 年 11 月</span></time>
+            <p class="news-text"><span class="lang-en">RoboCOIN and the RoboXstudio one-stop platform released.</span><span class="lang-zh">RoboCOIN 与 RoboXstudio 一站式平台发布。</span></p>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025"><span class="lang-en">2025</span><span class="lang-zh">2025 年</span></time>
+            <p class="news-text"><span class="lang-en">RoboCOIN selected for the EAI-100 2025 list; RoboXstudio receives the BAAI 2025 Outstanding Achievement Award.</span><span class="lang-zh">RoboCOIN 入选 EAI-100 2025 年度具身智能百项标杆成果；RoboXstudio 获智源 2025 年度优秀成果奖。</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section service-section" id="service" aria-labelledby="service-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" aria-hidden="true">06</span>
+          <div>
+            <h2 id="service-title"><span class="lang-en">Honors &amp; Service</span><span class="lang-zh">荣誉与学术服务</span></h2>
+            <p class="section-lede"><span class="lang-en">Recognition for research and systems, alongside service to the broader research community.</span><span class="lang-zh">研究、系统与学术社区方面的认可与服务。</span></p>
+          </div>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card service-card--honors">
+            <h3>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/>
+                  <path d="M8 5H5a3 3 0 0 0 3 3M16 5h3a3 3 0 0 1-3 3M12 12v4M9 20h6M10 16h4"/>
+                </svg>
+              </span>
+              <span class="lang-en">Honors</span><span class="lang-zh">荣誉</span>
+            </h3>
+            <ul class="service-list">
+              <li>
+                <span class="lang-en">Best Paper Finalist, IEEE International Conference on Robotics and Automation (ICRA 2026)</span>
+                <span class="lang-zh">IEEE ICRA 2026 最佳论文入围（Best Paper Finalist）</span>
+                <span class="sub"><span class="lang-en">Dexora: Open-Source VLA for High-DoF Bimanual Dexterity</span><span class="lang-zh">Dexora：高自由度双臂灵巧操作开源 VLA 系统</span></span>
+              </li>
+              <li>
+                <span class="lang-en">Best Paper Nomination, IEEE International Conference on Robotics and Biomimetics (ROBIO)</span>
+                <span class="lang-zh">IEEE ROBIO 最佳论文提名奖</span>
+              </li>
+              <li>
+                <span class="lang-en">Global Gold Award, International Exhibition of Inventions of Geneva</span>
+                <span class="lang-zh">日内瓦国际发明展全球金奖</span>
+              </li>
+              <li>
+                <span class="lang-en">BAAI 2025 Outstanding Achievement Award</span>
+                <span class="lang-zh">智源 2025 年度优秀成果奖</span>
+                <span class="sub"><span class="lang-en">RoboXstudio</span><span class="lang-zh">RoboXstudio</span></span>
+              </li>
+              <li>
+                <span class="lang-en">EAI-100 2025 — Top 100 Embodied Intelligence Achievements</span>
+                <span class="lang-zh">EAI-100 2025 年度具身智能百项标杆成果</span>
+                <span class="sub"><span class="lang-en">RoboCOIN</span><span class="lang-zh">RoboCOIN</span></span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <h3>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4.5 6v5c0 4.7 3.1 8.1 7.5 10 4.4-1.9 7.5-5.3 7.5-10V6L12 3Z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="lang-en">Academic Service</span><span class="lang-zh">学术服务</span>
+            </h3>
+            <ul class="service-list">
+              <li>
+                <span class="lang-en">Member, Embodied Intelligence Committee, Chinese Association of Automation (CAA)</span>
+                <span class="lang-zh">中国自动化学会具身智能专委会委员</span>
+              </li>
+              <li>
+                <span class="lang-en">Core Member, MIIT Embodied Intelligence Industry Standards Committee</span>
+                <span class="lang-zh">工信部具身智能行标委核心成员</span>
+              </li>
+              <li>
+                <span class="lang-en">External Co-supervisor, Joint PhD Program, Gaoling School of Artificial Intelligence, Renmin University of China</span>
+                <span class="lang-zh">中国人民大学高瓴人工智能学院联培博士生校外合作导师</span>
+              </li>
+              <li>
+                <span class="lang-en">Drafter, national guidance technical document GB/Z 218.1-2026</span>
+                <span class="lang-zh">国家标准指导性技术文件 GB/Z 218.1-2026 起草人</span>
+                <span class="sub"><span class="lang-en">Artificial Intelligence — Embodied Intelligence Data Quality Specification — Part 1: Real-World Data</span><span class="lang-zh">《人工智能 具身智能数据质量规范 第 1 部分：真实数据》</span></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div>
+          <span class="section-kicker" aria-hidden="true">07</span>
+          <h2 id="contact-title"><span class="lang-en">Get in touch</span><span class="lang-zh">联系与合作</span></h2>
+          <p class="contact-copy"><span class="lang-en">Open to conversations on embodied data, robot learning, open evaluation, and collaborative research.</span><span class="lang-zh">欢迎就具身数据、机器人学习、开放评测与科研合作交流。</span></p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:gcyao1@baai.ac.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a>
+            <a class="btn btn-ghost" href="https://scholar.google.com/citations?user=FLkv_vIAAAAJ" target="_blank" rel="noopener noreferrer"><span class="lang-en">Google Scholar</span><span class="lang-zh">谷歌学术</span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://orcid.org/0000-0002-0673-0229" target="_blank" rel="noopener noreferrer"><span>ORCID</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="contact-card" aria-label="Contact details">
+          <p><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></p>
+          <a class="contact-email" href="mailto:gcyao1@baai.ac.cn">gcyao1@baai.ac.cn</a>
+          <p><span class="lang-en">Beijing Academy of Artificial Intelligence<br>Beijing, China</span><span class="lang-zh">北京智源人工智能研究院<br>中国 · 北京</span></p>
+          <p class="contact-location"><span class="lang-en">Open to collaborations</span><span class="lang-zh">欢迎合作交流</span></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Guocai Yao · 姚国才</span>
+        <span><span class="lang-en">© 2026 Guocai Yao. Last updated December 2026.</span><span class="lang-zh">© 2026 姚国才。最后更新：2026 年 12 月。</span></span>
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://scholar.google.com/citations?user=FLkv_vIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-0673-0229" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="mailto:gcyao1@baai.ac.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a>
+        <a class="footer-back" href="#home"><span class="lang-en">Back to top</span><span class="lang-zh">返回顶部</span><span aria-hidden="true">↑</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const root = document.documentElement;
+      const header = document.querySelector('.site-header');
+      const langToggle = document.getElementById('lang-toggle');
+      const navToggle = document.getElementById('nav-toggle');
+      const nav = document.getElementById('site-nav');
+      const metaDescription = document.querySelector('meta[name="description"]');
+
+      const titles = {
+        en: 'Guocai Yao (姚国才) · Embodied AI & Robotics',
+        zh: '姚国才 (Guocai Yao) · 具身智能与机器人'
+      };
+      const descriptions = {
+        en: 'Guocai Yao is a Researcher at the Beijing Academy of Artificial Intelligence (BAAI) and Head of Embodied AI Infrastructure and Data, working on embodied data, robot learning, tactile perception, and intelligent robotic systems.',
+        zh: '姚国才是北京智源人工智能研究院研究员、具身基建与数据负责人，研究方向涵盖具身数据、机器人学习、触觉感知与智能机器人系统。'
+      };
+
+      const supported = ['en', 'zh'];
+      const params = new URLSearchParams(window.location.search);
+      const paramLang = params.get('lang');
+      let stored = null;
+      try {
+        stored = window.localStorage.getItem('gy-lang');
+      } catch (error) {
+        /* storage may be blocked */
+      }
+      const browserLang = (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      let current = supported.includes(paramLang) ? paramLang : (supported.includes(stored) ? stored : browserLang);
+
+      function applyLanguage(lang, updateUrl) {
+        const next = supported.includes(lang) ? lang : 'en';
+        root.dataset.lang = next;
+        root.lang = next === 'zh' ? 'zh-CN' : 'en';
+        document.title = titles[next];
+        if (metaDescription) {
+          metaDescription.setAttribute('content', descriptions[next]);
+        }
+        if (langToggle) {
+          langToggle.setAttribute('aria-label', next === 'en' ? 'Switch to Chinese' : 'Switch to English');
+        }
+        if (navToggle) {
+          navToggle.setAttribute('aria-label', next === 'zh' ? '切换导航' : 'Toggle navigation');
+        }
+        document.querySelectorAll('.lang-en').forEach((element) => { element.lang = 'en'; });
+        document.querySelectorAll('.lang-zh').forEach((element) => { element.lang = 'zh-CN'; });
+        try {
+          window.localStorage.setItem('gy-lang', next);
+        } catch (error) {
+          /* storage may be blocked */
+        }
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', next);
+          window.history.replaceState(null, '', url);
+        }
+        current = next;
+      }
+
+      applyLanguage(current, false);
+
+      if (langToggle) {
+        langToggle.addEventListener('click', () => {
+          applyLanguage(root.dataset.lang === 'zh' ? 'en' : 'zh', true);
+        });
+      }
+
+      function closeNav() {
+        if (!header || !navToggle) return;
+        header.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      if (header && navToggle && nav) {
+        navToggle.addEventListener('click', () => {
+          const open = header.classList.toggle('nav-open');
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        nav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeNav);
+        });
+        document.addEventListener('click', (event) => {
+          if (header.classList.contains('nav-open') && !header.contains(event.target)) {
+            closeNav();
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeNav();
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 980) closeNav();
+        });
+      }
+
+      if (header) {
+        let ticking = false;
+        const updateHeader = () => {
+          header.classList.toggle('is-scrolled', window.scrollY > 12);
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateHeader);
+            ticking = true;
+          }
+        }, { passive: true });
+        updateHeader();
+      }
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const targets = document.querySelectorAll('.section-head, .about-copy, .facts-card, .research-card, .pub-group-title, .pub-item, .dataset-card, .news-item, .service-card, .contact-inner');
+        targets.forEach((element) => element.classList.add('reveal'));
+        const observer = new IntersectionObserver((entries, instance) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              instance.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -36px 0px' });
+        targets.forEach((element) => observer.observe(element));
+      }
+    })();
+  </script>
+</body>
+</html>
