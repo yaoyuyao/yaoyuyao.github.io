@@ -45,7 +45,7 @@ yaoguocai-homepage/
 - **Selected Publications**：两组代表性论文（具身智能与机器人学习 / 机器人系统与医疗机器人）。
 - **Datasets & Infrastructure**：RoboCOIN、HumanCOIN、RoboXstudio 三个项目卡片。
 - **News & Updates**：2025—2026 年数据集、论文与获奖动态。
-- **Honors & Service**：最佳论文、发明展金奖、智源与 EAI-100 荣誉，以及学会、标准、联培导师等学术服务。
+- **Honors & Service**：最佳论文、发明展金奖、智源与 EAI-100 荣誉，以及学会、标准、联培导师、期刊/会议审稿等学术服务。
 - **Contact**：邮箱、单位和所在地。
 - **Footer**：版权、更新时间和快捷链接。
 
