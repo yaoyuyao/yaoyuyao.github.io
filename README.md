@@ -2,6 +2,8 @@
 
 一个零依赖、单页、中英双语、响应式的个人学术主页。
 
+**在线访问：** <https://yaoyuyao.github.io/yaoguocai-homepage/>
+
 ![Desktop preview](preview.png)
 
 ## 直接预览
